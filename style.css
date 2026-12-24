@@ -15,6 +15,200 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 
 
 /* معرض صور AndroidOSX */
+.cards:has(.app-download-card){
+  grid-template-columns:minmax(0, 620px);
+}
+.app-download-card{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+}
+.app-download-card .app-image{
+  position:relative;
+  height:320px;
+  overflow:hidden;
+  background:#111827;
+}
+.app-download-card .app-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .3s ease;
+}
+.app-download-card:hover .app-image img{
+  transform:scale(1.025);
+}
+.download-overlay{
+  position:absolute;
+  left:18px;
+  bottom:18px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:10px;
+  background:#159568;
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  box-shadow:0 10px 25px rgba(21,149,104,.28);
+}
+.download-overlay span{
+  font-size:17px;
+}
+.download-page{
+  padding:38px 24px 65px;
+}
+.back-link{
+  display:inline-flex;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:18px;
+}
+.back-link:hover{color:var(--purple)}
+.download-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+  gap:24px;
+  align-items:stretch;
+  margin-bottom:42px;
+}
+.download-cover,
+.download-summary,
+.download-gallery,
+.download-bottom{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.download-cover{
+  min-height:410px;
+  background:#111827;
+}
+.download-cover img{
+  width:100%;
+  height:100%;
+  min-height:410px;
+  object-fit:cover;
+  display:block;
+}
+.download-summary{
+  padding:34px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.download-platform{
+  color:#159568;
+  background:#e8f7f0;
+  align-self:flex-start;
+  border-radius:30px;
+  padding:6px 12px;
+  font-size:11px;
+  font-weight:800;
+}
+.download-summary h1{
+  margin:12px 0 8px;
+  font-size:42px;
+  line-height:1.2;
+}
+.download-summary p{
+  color:var(--muted);
+  margin:0 0 18px;
+  font-size:14px;
+}
+.download-features{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:22px;
+}
+.download-features span{
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:7px 10px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+}
+.download-main-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:54px;
+  border-radius:12px;
+  background:#159568;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:900;
+  box-shadow:0 12px 28px rgba(21,149,104,.22);
+  transition:.2s;
+}
+.download-main-button:hover{
+  transform:translateY(-2px);
+  background:#118459;
+}
+.download-main-button strong{
+  font-size:24px;
+  line-height:1;
+}
+.download-gallery{
+  padding:24px;
+  margin-bottom:24px;
+}
+.gallery-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+.gallery-heading h2{
+  margin:2px 0 0;
+  font-size:25px;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.35fr 1fr 1fr;
+  gap:12px;
+}
+.gallery-grid a{
+  height:230px;
+  overflow:hidden;
+  border-radius:14px;
+  background:#111827;
+}
+.gallery-grid img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.25s;
+}
+.gallery-grid a:hover img{transform:scale(1.03)}
+.download-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:25px 30px;
+  background:linear-gradient(135deg,#201d3c,#302c61);
+  color:#fff;
+}
+.download-bottom h2{
+  margin:2px 0 0;
+  font-size:24px;
+}
+.download-bottom .download-main-button{
+  min-width:220px;
+}
 .androidosx-card .app-gallery{
   display:grid;
   grid-template-columns:1.45fr 1fr 1fr;
@@ -46,12 +240,38 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 .androidosx-card .card-actions{flex-wrap:wrap;gap:12px}
 .androidosx-card .download-link{background:#159568}
 @media(max-width:800px){
+  .cards:has(.app-download-card){grid-template-columns:1fr}
+  .app-download-card .app-image{height:240px}
+  .download-page{padding:28px 16px 45px}
+  .download-hero{grid-template-columns:1fr}
+  .download-cover,
+  .download-cover img{min-height:300px;height:300px}
+  .download-summary{padding:24px}
+  .download-summary h1{font-size:34px}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid a:first-child{grid-column:1/-1;height:260px}
+  .gallery-grid a{height:180px}
+  .download-bottom{align-items:flex-start;flex-direction:column}
+  .download-bottom .download-main-button{width:100%}
   .androidosx-card .app-gallery{grid-template-columns:1fr 1fr}
   .androidosx-card .app-gallery a,
   .androidosx-card .app-gallery a:first-child{height:155px}
   .androidosx-card .app-gallery a:first-child{grid-column:1 / -1;height:210px}
 }
 @media(max-width:430px){
+  .app-download-card .app-image{height:190px}
+  .download-cover,
+  .download-cover img{min-height:220px;height:220px}
+  .download-summary{padding:20px}
+  .download-summary h1{font-size:30px}
+  .download-features{gap:6px}
+  .download-features span{padding:6px 8px}
+  .download-gallery{padding:16px}
+  .gallery-heading h2{font-size:21px}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-grid a:first-child{grid-column:auto;height:220px}
+  .gallery-grid a{height:220px}
+  .download-bottom{padding:22px}
   .androidosx-card .app-gallery{gap:6px;padding:8px}
   .androidosx-card .app-gallery a,
   .androidosx-card .app-gallery a:first-child{height:125px}
